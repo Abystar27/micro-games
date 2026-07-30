@@ -16,13 +16,13 @@
 
     <main>
       <div class="game-card">
-        <p class="instruction">How many stars can you see?</p>
+        <p class="instruction" id="instruction">How many stars can you see?</p>
 
-        <div id="stars" class="stars"></div>
+        <div id="stars" class="stars" role="img" aria-label="Loading stars"></div>
 
-        <div class="choices" id="choices"></div>
+        <div class="choices" id="choices" role="group" aria-labelledby="instruction"></div>
 
-        <p id="feedback" class="feedback"></p>
+        <p id="feedback" class="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
       </div>
     </main>
 

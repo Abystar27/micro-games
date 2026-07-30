@@ -92,6 +92,12 @@ main {
   border-color: var(--accent-soft);
 }
 
+.choice-btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  background: #23415a;
+}
+
 .feedback {
   min-height: 1.4rem;
   font-size: 1rem;
