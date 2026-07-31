@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>What Comes Next? – Early Numeracy Game</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<!-- data-game tells the shared script.js which game logic to run on this page -->
+<body data-game="patterns">
+
+  <div class="app">
+    <header>
+      <h1>What Comes Next?</h1>
+      <p class="subtitle">A simple pattern identification game for ages 3–5</p>
+      <nav class="game-nav" aria-label="Choose a micro-game">
+        <a href="index.html">Counting</a>
+        <a href="shapes.html">Shapes</a>
+        <a href="patterns.html" aria-current="page">Patterns</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="game-card">
+        <p class="instruction" id="instruction">What comes next in the pattern?</p>
+
+        <div id="display" class="display-area display-area--sequence" role="img" aria-label="Loading pattern"></div>
+
+        <div class="choices" id="choices" role="group" aria-labelledby="instruction"></div>
+
+        <p id="feedback" class="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+      </div>
+    </main>
+
+    <footer>
+      <p>Accessible Micro‑Games Prototype · Early Numeracy 3-5 years</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

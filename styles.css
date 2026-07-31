@@ -1,3 +1,5 @@
+
+
 :root {
   --bg: #0b1720;
   --card-bg: #122331;
@@ -37,6 +39,35 @@ h1 {
   color: var(--muted);
 }
 
+/* Simple nav shared across all three micro-games so a child (or tester)
+   can switch games without editing the URL. */
+.game-nav {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.game-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 0.4rem 0.9rem;
+  border-radius: 0.6rem;
+  border: 2px solid transparent;
+}
+
+.game-nav a:hover,
+.game-nav a:focus-visible {
+  color: var(--text);
+  border-color: var(--accent-soft);
+}
+
+.game-nav a[aria-current="page"] {
+  color: var(--bg);
+  background: var(--accent);
+  font-weight: 600;
+}
+
 main {
   flex: 1;
   display: flex;
@@ -59,25 +90,53 @@ main {
   margin-bottom: 1rem;
 }
 
-.stars {
+/* Generic display area, used for the star count, the single target
+   shape, and the pattern sequence. */
+.display-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
   font-size: 6rem;
   color: var(--accent);
   margin-bottom: 1.5rem;
+  min-height: 1.2em;
 }
 
-.star {
+/* Smaller glyphs for the patterns game, since several are shown in a row. */
+.display-area--sequence {
+  font-size: 2.75 rem;
+}
+
+.glyph {
   text-shadow: 0 0 12px rgba(255, 209, 102, 0.7);
+}
+
+/* The "?" placeholder at the end of a pattern sequence. */
+.pattern-blank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.4em;
+  height: 1.4em;
+  font-size: 0.9em;
+  color: var(--muted);
+  border: 2px dashed var(--muted);
+  border-radius: 0.5rem;
 }
 
 .choices {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  /* auto-fit adapts to however many choices a game offers (5 for
+     counting, 3–4 for shapes/patterns) instead of assuming a fixed count. */
+  grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
   gap: 0.5rem;
   margin-bottom: 1rem;
 }
 
 .choice-btn {
-  font-size: 1.3rem;
+  font-size: 1.5rem;
   padding: 0.6rem 0;
   border-radius: 0.9rem;
   background: #1b3246;
