@@ -106,7 +106,7 @@ main {
 
 /* Smaller glyphs for the patterns game, since several are shown in a row. */
 .display-area--sequence {
-  font-size: 2.75 rem;
+  font-size: 2.75rem;
 }
 
 .glyph {
